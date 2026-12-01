@@ -5,7 +5,13 @@ from dotenv import load_dotenv
 basedir = Path(__file__).resolve().parent
 load_dotenv(basedir / '.env')
 
-
+def _normalize_db_url(url: str) -> str:
+    """Use the psycopg2 driver for PostgreSQL URLs (Render gives postgres:// or postgresql://)."""
+    if url.startswith("postgres://"):
+        url = "postgresql+psycopg2://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+psycopg2://" + url[len("postgresql://"):]
+    return url
 class Config:
     """Base application configuration."""
     SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production-12345')
