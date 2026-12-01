@@ -18,10 +18,10 @@ class Config:
     
     # Database configuration: defaults to SQLite if DATABASE_URL not set
     # Compatible with MySQL: mysql+pymysql://user:pass@localhost:3306/legalease_pk
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        'DATABASE_URL',
-        f"sqlite:///{basedir / 'legalease_pk.db'}"
-    )
+    SQLALCHEMY_DATABASE_URI = _normalize_db_url(os.getenv(
+    'DATABASE_URL',
+    f"sqlite:///{basedir / 'legalease_pk.db'}"
+    ))
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # AI Configuration (Groq primary, Gemini secondary/fallback)
