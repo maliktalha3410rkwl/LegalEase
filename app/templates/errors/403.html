@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}403 Forbidden - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="py-5">
+        <i class="bi bi-shield-x text-danger" style="font-size: 4rem;" aria-hidden="true"></i>
+        <h1 class="fw-bold text-navy mt-3">403 - Access Prohibited</h1>
+        <p class="text-muted max-w-500 mx-auto mb-4">
+            You do not possess the required permissions or role authorization to access this administrative resource.
+        </p>
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary-navy">Return to Home</a>
+    </div>
+</div>
+{% endblock %}

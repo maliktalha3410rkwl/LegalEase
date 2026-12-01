@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('nav_assistant') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="bi bi-robot brand-gold me-2" aria-hidden="true"></i>{{ t('assistant_heading') }}
+        </h2>
+        <p class="text-muted mb-0">{{ t('assistant_subheading') }}</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Form & Answer Column -->
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 mb-4 shadow-sm">
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold small">{{ t('select_category') }}</label>
+                            <select name="category" class="form-select">
+                                {% for val, label in categories %}
+                                <option value="{{ val }}" {{ 'selected' if selected_category == val else '' }}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold small">{{ t('select_jurisdiction') }}</label>
+                            <select name="jurisdiction" class="form-select">
+                                {% for val, label in jurisdictions %}
+                                <option value="{{ val }}" {{ 'selected' if selected_jurisdiction == val else '' }}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold small">{{ t('select_language') }}</label>
+                            <select name="language" class="form-select">
+                                <option value="en" {{ 'selected' if selected_lang == 'en' else '' }}>English</option>
+                                <option value="ur" {{ 'selected' if selected_lang == 'ur' else '' }}>اردو (Urdu)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="question">Your Legal Inquiry / Situation</label>
+                        <textarea name="question" id="question" rows="4" class="form-control" placeholder="{{ t('ask_placeholder') }}" required>{{ question }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Non-custodial legal inquiry. Never enter sensitive passwords.
+                        </small>
+                        <button type="submit" class="btn btn-gold px-4 shadow-sm fw-semibold">
+                            <i class="bi bi-search me-1" aria-hidden="true"></i>{{ t('btn_ask') }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Response Display Area -->
+            {% if result %}
+            <div class="card card-custom p-4 shadow-sm mb-4 border-start border-4 {{ 'border-danger' if not result.success else 'border-primary' }}">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge {{ 'bg-danger' if not result.success else 'bg-primary' }} px-3 py-2">
+                            <i class="bi bi-cpu me-1" aria-hidden="true"></i> {{ result.provider }}
+                        </span>
+                        {% if result.is_live_ai and result.success %}
+                        <span class="badge bg-success-subtle text-success border border-success-subtle">Live AI Response</span>
+                        {% elif not result.is_live_ai %}
+                        <span class="badge bg-warning text-dark">Local Reference Mode</span>
+                        {% endif %}
+                    </div>
+                    <span class="small text-muted">Pakistani Legal Analysis</span>
+                </div>
+
+                {% if not result.success and result.error %}
+                <div class="alert alert-danger small py-2 mb-3">
+                    <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i> {{ result.error }}
+                </div>
+                {% endif %}
+
+                {% if result.configuration_notice %}
+                <div class="alert alert-info small py-2 mb-3">
+                    <i class="bi bi-info-circle me-1" aria-hidden="true"></i> {{ result.configuration_notice }}
+                </div>
+                {% endif %}
+
+                <!-- Formatted Answer Text -->
+                <div class="legal-response-text md-body mb-4" style="line-height: 1.7; font-size: 1rem;" data-md-render>{{ result.answer }}</div>
+
+                {% if result.statutes_referenced %}
+                <div class="card bg-light border-0 p-3 mb-3">
+                    <h6 class="fw-bold text-navy mb-2">
+                        <i class="bi bi-book me-1" aria-hidden="true"></i> Key Pakistani Statutory References
+                        <span class="badge bg-secondary-subtle text-secondary fw-normal ms-1" style="font-size: 0.75rem;">Local Database Retrieval</span>
+                    </h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for st in result.statutes_referenced %}
+                        <span class="badge bg-white text-navy border p-2">
+                            <i class="bi bi-bookmark-check text-primary me-1" aria-hidden="true"></i> {{ st.act }} ({{ st.jurisdiction }})
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Source Transparency Notice -->
+                <div class="small text-muted p-2 rounded bg-light border mb-3">
+                    <i class="bi bi-shield-check text-primary me-1" aria-hidden="true"></i> <strong>Source Transparency:</strong> Legal explanations are generated by AI and grounded with retrieved Pakistani statutory references. Never rely solely on automated outputs for court proceedings; verify statutory citations with an enrolled advocate or official portal (<a href="https://pakistancode.gov.pk/" target="_blank" rel="noopener noreferrer" class="text-decoration-underline text-secondary">pakistancode.gov.pk</a>).
+                </div>
+
+                <!-- Call to action -->
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pt-3 border-top">
+                    <span class="small text-muted">Need a formal document draft based on this?</span>
+                    <a href="{{ url_for('documents.generate') }}" class="btn btn-sm btn-primary-navy">
+                        <i class="bi bi-file-earmark-plus me-1" aria-hidden="true"></i> Go to Document Generator
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column: Official Sources & Safeguards -->
+        <div class="col-lg-4">
+            <div class="card card-custom p-4 mb-4 shadow-sm">
+                <h5 class="fw-bold text-navy mb-3"><i class="bi bi-shield-check brand-gold me-2" aria-hidden="true"></i>Legal Safeguards</h5>
+                <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-3">
+                    <li><i class="bi bi-dot text-primary fs-5" aria-hidden="true"></i> LegalEase PK delivers statutory explanations, not licensed lawyer representation.</li>
+                    <li><i class="bi bi-dot text-primary fs-5" aria-hidden="true"></i> Provincial variations apply across Punjab, Sindh, KPK, and Balochistan.</li>
+                    <li><i class="bi bi-dot text-primary fs-5" aria-hidden="true"></i> For court litigation or contested matters, consult a licensed advocate.</li>
+                </ul>
+                <a href="{{ url_for('main.disclaimer') }}" class="btn btn-sm btn-outline-warning text-dark w-100">
+                    Read Full Legal Disclaimer
+                </a>
+            </div>
+
+            <div class="card card-custom p-4 shadow-sm">
+                <h5 class="fw-bold text-navy mb-3"><i class="bi bi-bank me-2" aria-hidden="true"></i>Official Legal Sources</h5>
+                <p class="small text-muted mb-3">We ground answers in authoritative public Pakistani legal repositories:</p>
+                <div class="d-flex flex-column gap-3">
+                    {% for src in official_sources %}
+                    <div class="p-2 border rounded bg-light">
+                        <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="fw-bold text-navy text-decoration-none small d-block">
+                            {{ src.name }} <i class="bi bi-box-arrow-up-right ms-1 text-muted" style="font-size: 0.75rem;" aria-hidden="true"></i>
+                        </a>
+                        <small class="text-secondary" style="font-size: 0.8rem;">{{ src.description }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

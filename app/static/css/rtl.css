@@ -1,0 +1,99 @@
+/* ==========================================================================
+   LegalEase PK - Right-To-Left (RTL) Stylesheet for Urdu Interface
+   Applies proper Urdu typography, alignment, and mirror spacing.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
+html[dir="rtl"],
+body[dir="rtl"],
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] .hero-title {
+    font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', Tahoma, sans-serif;
+    line-height: 1.8;
+}
+
+[dir="rtl"] .hero-subtitle {
+    font-family: 'Noto Nastaliq Urdu', Tahoma, sans-serif;
+    line-height: 2;
+}
+
+/* Legal Disclaimer Box in RTL */
+[dir="rtl"] .legal-disclaimer-box {
+    border-left: none;
+    border-right: 4px solid var(--accent-gold);
+    line-height: 1.9;
+}
+
+/* Chatbot Bubbles in RTL */
+[dir="rtl"] .chat-bubble-user {
+    align-self: flex-start;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 2px;
+}
+
+[dir="rtl"] .chat-bubble-assistant {
+    align-self: flex-end;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 2px;
+    line-height: 1.9;
+}
+
+/* Forms & Inputs in RTL */
+[dir="rtl"] .form-control,
+[dir="rtl"] .form-select {
+    text-align: right;
+}
+
+[dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-right: -1px;
+    margin-left: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 0.375rem;
+    border-bottom-left-radius: 0.375rem;
+}
+
+[dir="rtl"] .input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+/* Nav & Dropdown adjustments */
+[dir="rtl"] .navbar-nav {
+    padding-right: 0;
+}
+
+[dir="rtl"] .dropdown-menu {
+    text-align: right;
+}
+
+/* Draft Preview in RTL */
+[dir="rtl"] .draft-preview-editor {
+    text-align: right;
+    direction: rtl;
+    line-height: 2.1;
+    font-size: 1.05rem;
+}
+
+/* Mirror icons spacing */
+[dir="rtl"] .me-1, [dir="rtl"] .me-2, [dir="rtl"] .me-3 {
+    margin-right: 0 !important;
+}
+[dir="rtl"] .me-1 { margin-left: 0.25rem !important; }
+[dir="rtl"] .me-2 { margin-left: 0.5rem !important; }
+[dir="rtl"] .me-3 { margin-left: 1rem !important; }
+
+[dir="rtl"] .ms-1, [dir="rtl"] .ms-2, [dir="rtl"] .ms-3 {
+    margin-left: 0 !important;
+}
+[dir="rtl"] .ms-1 { margin-right: 0.25rem !important; }
+[dir="rtl"] .ms-2 { margin-right: 0.5rem !important; }
+[dir="rtl"] .ms-3 { margin-right: 1rem !important; }

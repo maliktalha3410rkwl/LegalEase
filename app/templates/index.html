@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('app_name') }} - {{ t('hero_title') }}{% endblock %}
+
+{% block content %}
+<!-- Hero: split layout with a live document preview (decorative) -->
+<section class="hero-v2" aria-labelledby="hero-heading">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <p class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                    Pakistan's bilingual LegalTech
+                </p>
+                <h1 id="hero-heading" class="hero-v2-title">{{ t('hero_title') }}</h1>
+                <p class="hero-v2-sub">{{ t('hero_subtitle') }}</p>
+                <div class="hero-v2-actions">
+                    <a href="{{ url_for('documents.generate') }}" class="btn btn-gold btn-lg px-4">
+                        <i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i>{{ t('hero_btn_generate') }}
+                    </a>
+                    <a href="{{ url_for('assistant.index') }}" class="btn btn-ghost btn-lg px-4">
+                        <i class="bi bi-robot me-2" aria-hidden="true"></i>{{ t('hero_btn_assistant') }}
+                    </a>
+                </div>
+                <p class="hero-v2-secondary">
+                    <a href="{{ url_for('chatbot.index') }}"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>{{ t('hero_btn_chat') }}</a>
+                </p>
+                <ul class="hero-v2-trust">
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Punjab &amp; Sindh tenancy acts</li>
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Contract Act 1872 aligned</li>
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> PDF, Word &amp; Markdown exports</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-preview" aria-hidden="true">
+                    <div class="hero-preview-bar"><span></span><span></span><span></span></div>
+                    <div class="hero-preview-doc">
+                        <div class="hero-preview-title"></div>
+                        <div class="hero-preview-line w-100"></div>
+                        <div class="hero-preview-line w-90"></div>
+                        <div class="hero-preview-line w-75"></div>
+                        <div class="hero-preview-line w-100"></div>
+                        <div class="hero-preview-line w-60"></div>
+                        <div class="hero-preview-stamp"><i class="bi bi-patch-check-fill"></i></div>
+                    </div>
+                    <div class="hero-preview-chip"><i class="bi bi-chat-dots-fill"></i> "Is a 2-month notice enough?"</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section B: Feature Cards -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold text-navy">{{ t('feat_title') }}</h2>
+            <p class="text-muted">{{ t('feat_subtitle') }}</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1: AI Legal Assistant -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-robot" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_assistant_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_assistant_desc') }}</p>
+                    <a href="{{ url_for('assistant.index') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        {{ t('hero_btn_assistant') }} &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Legal Chatbot -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_chatbot_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_chatbot_desc') }}</p>
+                    <a href="{{ url_for('chatbot.index') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        {{ t('hero_btn_chat') }} &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: Document Generator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_generator_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_generator_desc') }}</p>
+                    <a href="{{ url_for('documents.generate') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        {{ t('hero_btn_generate') }} &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4: Urdu & English Bilingual -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_bilingual_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_bilingual_desc') }}</p>
+                    <a href="{{ url_for('switch_language', lang_code='ur') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        اردو انٹرفیس دیکھیں &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 5: Document Library -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-folder-check" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_library_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_library_desc') }}</p>
+                    <a href="{{ url_for('documents.index') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        {{ t('nav_documents') }} &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 6: Legal Resources -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom card-feature">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('feat_resources_title') }}</h5>
+                    <p class="text-muted small flex-grow-1">{{ t('feat_resources_desc') }}</p>
+                    <a href="{{ url_for('resources.index') }}" class="btn btn-sm btn-outline-navy mt-2">
+                        {{ t('nav_resources') }} &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section C: How It Works -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container py-3">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold text-navy">{{ t('how_title') }}</h2>
+            <p class="text-muted">A streamlined 3-step legal draft preparation experience.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="mx-auto mb-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <span class="fs-3 fw-bold text-navy">1</span>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('how_step1_title') }}</h5>
+                    <p class="text-muted small">{{ t('how_step1_desc') }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="mx-auto mb-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <span class="fs-3 fw-bold text-navy">2</span>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('how_step2_title') }}</h5>
+                    <p class="text-muted small">{{ t('how_step2_desc') }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="mx-auto mb-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <span class="fs-3 fw-bold text-navy">3</span>
+                    </div>
+                    <h5 class="fw-bold text-navy">{{ t('how_step3_title') }}</h5>
+                    <p class="text-muted small">{{ t('how_step3_desc') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section D: Document Categories -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold text-navy">{{ t('doc_categories_title') }}</h2>
+                <p class="text-muted mb-0">{{ t('doc_categories_subtitle') }}</p>
+            </div>
+            <a href="{{ url_for('documents.generate') }}" class="btn btn-outline-navy btn-sm mt-2 mt-md-0">
+                View All Templates &rarr;
+            </a>
+        </div>
+
+        <div class="row g-3">
+            {% for dtype, info in doc_types.items() %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-light text-navy border">{{ info.category }}</span>
+                        <i class="bi bi-file-earmark-check text-muted" aria-hidden="true"></i>
+                    </div>
+                    <h6 class="fw-bold text-navy mb-1">
+                        {{ info.name_ur if current_lang == 'ur' else info.name_en }}
+                    </h6>
+                    <small class="text-muted mb-3 d-block">
+                        {{ info.name_en if current_lang == 'ur' else info.name_ur }}
+                    </small>
+                    <div class="mt-auto">
+                        <a href="{{ url_for('documents.generate', type=dtype) }}" class="btn btn-sm btn-outline-primary w-100">
+                            Draft Document <i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Section E: Legal Disclaimer & Safeguards -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="legal-disclaimer-box shadow-sm">
+            <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-exclamation-octagon-fill fs-3 text-warning" aria-hidden="true"></i>
+                <div>
+                    <h5 class="fw-bold mb-2">{{ t('disclaimer_title') }}</h5>
+                    <p class="mb-2">{{ t('disclaimer_text') }}</p>
+                    <p class="mb-0 fw-semibold">{{ t('disclaimer_formalities') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

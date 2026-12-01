@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('footer_privacy') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="max-w-800 mx-auto">
+        <div class="card card-custom p-4 p-md-5 shadow-sm">
+            <h2 class="fw-bold text-navy mb-4">{{ t('footer_privacy') }}</h2>
+            <div class="text-secondary small" style="line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 2026</p>
+                <h5 class="fw-bold text-navy mt-3">1. Privacy Philosophy</h5>
+                <p>LegalEase PK treats all legal documents and conversations with strict confidentiality. We do not sell, rent, or publicly expose your draft documents or chat records.</p>
+
+                <h5 class="fw-bold text-navy mt-3">2. Information Collected</h5>
+                <ul>
+                    <li><strong>Account Credentials:</strong> Full name, email address, password hash (salted using industry-standard hashing algorithms; plaintext passwords are never stored).</li>
+                    <li><strong>Draft Particulars:</strong> Information provided inside structured document generation forms (e.g. party names, property addresses, payment terms).</li>
+                    <li><strong>Chat Queries:</strong> Questions asked to the AI assistant or chatbot for context preservation.</li>
+                </ul>
+
+                <h5 class="fw-bold text-navy mt-3">3. AI Processing & Third-Party APIs</h5>
+                <p>When live AI features are invoked, legal questions and conversation prompts are transmitted securely via TLS encryption to configured third-party AI endpoints (Groq AI primary, or Google Gemini). We avoid transmitting unnecessary personal identifiers wherever possible.</p>
+
+                <h5 class="fw-bold text-navy mt-3">4. Data Deletion & Ownership</h5>
+                <p>You have full ownership and control over your documents and conversations. When you delete a document or conversation from your account, it is permanently deleted from the database.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

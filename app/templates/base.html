@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" dir="{{ 'rtl' if is_rtl else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}{{ t('app_name') }} - {{ t('app_tagline') }}{% endblock %}</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('le-theme');
+                if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- LegalEase PK Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=asset_v) }}">
+    {% if is_rtl %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/rtl.css', v=asset_v) }}">
+    {% endif %}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">{{ 'تشریف لے جائیں' if is_rtl else 'Skip to content' }}</a>
+
+    <!-- Top Disclaimer Notification Bar -->
+    <div class="disclaimer-banner-top">
+        <div class="container-fluid">
+            <i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i>
+            <strong>{{ t('disclaimer_badge') }}:</strong> {{ t('disclaimer_text')[:130] }}...
+            <a href="{{ url_for('main.disclaimer') }}" class="text-decoration-underline ms-1 fw-bold">{{ t('footer_disclaimer') }}</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="bi bi-bank2 brand-gold fs-4" aria-hidden="true"></i>
+                <span>{{ t('app_name') }}</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.endpoint == 'main.index' else '' }}" href="{{ url_for('main.index') }}">
+                            <i class="bi bi-house-door me-1" aria-hidden="true"></i>{{ t('nav_home') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.blueprint == 'assistant' else '' }}" href="{{ url_for('assistant.index') }}">
+                            <i class="bi bi-robot me-1" aria-hidden="true"></i>{{ t('nav_assistant') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.blueprint == 'chatbot' else '' }}" href="{{ url_for('chatbot.index') }}">
+                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>{{ t('nav_chatbot') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.endpoint == 'documents.generate' else '' }}" href="{{ url_for('documents.generate') }}">
+                            <i class="bi bi-file-earmark-plus me-1" aria-hidden="true"></i>{{ t('nav_generate') }}
+                        </a>
+                    </li>
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.endpoint == 'documents.index' else '' }}" href="{{ url_for('documents.index') }}">
+                            <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>{{ t('nav_documents') }}
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.blueprint == 'resources' else '' }}" href="{{ url_for('resources.index') }}">
+                            <i class="bi bi-journal-text me-1" aria-hidden="true"></i>{{ t('nav_resources') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.endpoint == 'main.about' else '' }}" href="{{ url_for('main.about') }}">
+                            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('nav_about') }}
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Side: Language Switcher & Auth -->
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Theme toggle -->
+                    <button type="button" id="theme-toggle" class="btn btn-sm btn-outline-light px-2"
+                            aria-label="Toggle light and dark theme" title="Toggle theme">
+                        <i class="bi bi-moon-stars" id="theme-toggle-icon" aria-hidden="true"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-translate me-1" aria-hidden="true"></i>
+                            {{ 'اردو' if current_lang == 'ur' else 'English' }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <a class="dropdown-item {{ 'active fw-bold' if current_lang == 'en' else '' }}" href="{{ url_for('switch_language', lang_code='en') }}">
+                                    English
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ 'active fw-bold' if current_lang == 'ur' else '' }}" href="{{ url_for('switch_language', lang_code='ur') }}">
+                                    اردو (Urdu)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {% if current_user.is_authenticated %}
+                    <!-- User Account Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-gold dropdown-toggle px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ current_user.name.split()[0] }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <h6 class="dropdown-header text-truncate" style="max-width: 220px;">{{ current_user.email }}</h6>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('dashboard.index') }}">
+                                    <i class="bi bi-speedometer2 me-2" aria-hidden="true"></i>{{ t('nav_dashboard') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('documents.index') }}">
+                                    <i class="bi bi-folder2 me-2" aria-hidden="true"></i>{{ t('nav_documents') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('auth.profile') }}">
+                                    <i class="bi bi-gear me-2" aria-hidden="true"></i>{{ t('nav_profile') }}
+                                </a>
+                            </li>
+                            {% if current_user.is_admin %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-primary fw-semibold" href="{{ url_for('admin.index') }}">
+                                    <i class="bi bi-shield-lock me-2" aria-hidden="true"></i>{{ t('nav_admin') }}
+                                </a>
+                            </li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">
+                                    <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>{{ t('nav_logout') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <!-- Guest Auth Buttons -->
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-outline-light px-3">
+                        {{ t('nav_login') }}
+                    </a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-gold px-3">
+                        {{ t('nav_register') }}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Alerts Container -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show shadow-sm" role="alert">
+                        <i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="main-content" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Toast region (announced politely to screen readers) -->
+    <div class="toast-container-custom" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bank2 brand-gold fs-3" aria-hidden="true"></i>
+                        <span class="fs-4 fw-bold text-white">{{ t('app_name') }}</span>
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        {{ t('app_description') }}
+                    </p>
+                    <div class="small text-muted">
+                        <span class="badge bg-secondary me-1">Pakistan LegalTech</span>
+                        <span class="badge bg-secondary me-1">English & اردو</span>
+                        <span class="badge bg-secondary">Groq AI Powered</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-heading">{{ t('nav_generate') }}</h6>
+                    <ul class="list-unstyled small d-flex flex-direction-column flex-column gap-2">
+                        <li><a href="{{ url_for('documents.generate', type='rental_agreement') }}">{{ t('doc_rental_agreement') }}</a></li>
+                        <li><a href="{{ url_for('documents.generate', type='employment_contract') }}">{{ t('doc_employment_contract') }}</a></li>
+                        <li><a href="{{ url_for('documents.generate', type='nda') }}">{{ t('doc_nda') }}</a></li>
+                        <li><a href="{{ url_for('documents.generate', type='partnership_agreement') }}">{{ t('doc_partnership_agreement') }}</a></li>
+                        <li><a href="{{ url_for('documents.generate', type='affidavit') }}">{{ t('doc_affidavit') }}</a></li>
+                        <li><a href="{{ url_for('documents.generate', type='legal_notice') }}">{{ t('doc_legal_notice') }}</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="footer-heading">{{ t('nav_resources') }}</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('resources.index', category='Tenancy') }}">Tenancy Acts (Punjab & Sindh)</a></li>
+                        <li><a href="{{ url_for('resources.index', category='Employment') }}">Standing Orders & Labor Code</a></li>
+                        <li><a href="{{ url_for('resources.index', category='Contracts') }}">Contract Act 1872</a></li>
+                        <li><a href="{{ url_for('resources.index', category='Formalities') }}">Stamp Act & Registration</a></li>
+                        <li><a href="{{ url_for('assistant.index') }}">{{ t('nav_assistant') }}</a></li>
+                        <li><a href="{{ url_for('chatbot.index') }}">{{ t('nav_chatbot') }}</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-heading">Platform & Support</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('main.about') }}">{{ t('footer_about') }}</a></li>
+                        <li><a href="{{ url_for('main.contact') }}">{{ t('footer_contact') }}</a></li>
+                        <li><a href="{{ url_for('main.privacy') }}">{{ t('footer_privacy') }}</a></li>
+                        <li><a href="{{ url_for('main.terms') }}">{{ t('footer_terms') }}</a></li>
+                        <li><a href="{{ url_for('main.disclaimer') }}">{{ t('footer_disclaimer') }}</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4">
+
+            <div class="row align-items-center">
+                <div class="col-md-7 small text-secondary">
+                    &copy; {{ current_year }} {{ t('app_name') }}. {{ t('rights_reserved') }}
+                </div>
+                <div class="col-md-5 text-md-end small text-secondary mt-2 mt-md-0">
+                    Built for the Islamic Republic of Pakistan &bull; ISO 27001 Compliant Principles
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Voice assistant (floating panel) -->
+    {% include 'partials/voice_assistant.html' %}
+    <!-- Document preview & download -->
+    {% include 'partials/document_preview_modal.html' %}
+
+    <!-- LegalEase PK Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js', v=asset_v) }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js', v=asset_v) }}"></script>
+    <script src="{{ url_for('static', filename='js/voice-core.js', v=asset_v) }}"></script>
+    <script src="{{ url_for('static', filename='js/voice-assistant.js', v=asset_v) }}"></script>
+    <script src="{{ url_for('static', filename='js/document-generator.js', v=asset_v) }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('nav_resources') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="bi bi-journal-bookmark brand-gold me-2" aria-hidden="true"></i>{{ t('feat_resources_title') }}
+        </h2>
+        <p class="text-muted mb-0">Verified guides to Pakistani Federal and Provincial statutes, ordinances, and procedures.</p>
+    </div>
+
+    <!-- Category Filter Pills & Search -->
+    <div class="card card-custom p-3 mb-4 shadow-sm">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+                <div class="d-flex flex-wrap gap-2">
+                    {% for cat_val, cat_label in categories %}
+                    <a href="{{ url_for('resources.index', category=cat_val, q=query_str) }}" class="btn btn-sm {{ 'btn-primary-navy' if selected_category == cat_val else 'btn-outline-secondary' }}">
+                        {{ cat_label.split('/')[0] }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-md-5">
+                <form method="GET" action="{{ url_for('resources.index') }}" class="input-group input-group-sm">
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                    <input type="text" name="q" class="form-control" placeholder="Search statutes, tenancy, notice..." value="{{ query_str }}">
+                    <button class="btn btn-primary-navy" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Grid -->
+    <div class="row g-4 mb-4">
+        {% if resources %}
+            {% for res in resources %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-custom h-100 p-4 d-flex flex-column shadow-sm">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-light text-navy border">{{ res.category }}</span>
+                        <span class="badge bg-secondary-subtle text-secondary small">{{ res.jurisdiction }}</span>
+                    </div>
+                    <h5 class="fw-bold text-navy mb-2">
+                        <a href="{{ url_for('resources.detail', resource_id=res.id) }}" class="text-navy text-decoration-none">
+                            {{ res.title }}
+                        </a>
+                    </h5>
+                    <p class="text-muted small flex-grow-1">
+                        {{ res.summary }}
+                    </p>
+                    <div class="pt-3 border-top mt-auto d-flex justify-content-between align-items-center small">
+                        <span class="text-secondary">
+                            <i class="bi bi-clock me-1" aria-hidden="true"></i> {{ res.last_verified_at.strftime('%b %Y') if res.last_verified_at else 'Verified' }}
+                        </span>
+                        <a href="{{ url_for('resources.detail', resource_id=res.id) }}" class="fw-semibold text-primary text-decoration-none">
+                            Read Guide &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-journal-x text-muted fs-1 mb-2" aria-hidden="true"></i>
+                <h5 class="fw-bold text-navy">No Legal Resources Found</h5>
+                <p class="text-muted small">Try searching for other legal topics or clear your category filters.</p>
+                <a href="{{ url_for('resources.index') }}" class="btn btn-outline-navy btn-sm">Clear Filter</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Official Portals Section -->
+    <div class="card card-custom p-4 bg-light shadow-sm">
+        <h5 class="fw-bold text-navy mb-3"><i class="bi bi-bank me-2" aria-hidden="true"></i>Public Pakistani Legal Portals</h5>
+        <div class="row g-3">
+            {% for src in official_sources %}
+            <div class="col-md-6 col-lg-3">
+                <div class="p-3 bg-white rounded border h-100">
+                    <h6 class="fw-bold text-navy mb-1">{{ src.name }}</h6>
+                    <p class="small text-muted mb-2">{{ src.description }}</p>
+                    <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-primary">
+                        Access Portal <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

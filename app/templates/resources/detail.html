@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ resource.title }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <div class="mb-4 pb-2 border-bottom">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small mb-1">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('resources.index') }}">{{ t('nav_resources') }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ resource.title }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+            <span class="badge bg-primary">{{ resource.category }}</span>
+            <span class="badge bg-secondary">{{ resource.jurisdiction }}</span>
+            {% if resource.last_verified_at %}
+            <span class="badge bg-success-subtle text-success border border-success-subtle">
+                <i class="bi bi-shield-check me-1" aria-hidden="true"></i> Verified {{ resource.last_verified_at.strftime('%B %Y') }}
+            </span>
+            {% endif %}
+        </div>
+        <h1 class="fw-bold text-navy">{{ resource.title }}</h1>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Article Content -->
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 shadow-sm mb-4">
+                <div class="lead text-secondary mb-4 p-3 bg-light rounded border-start border-4 border-warning">
+                    {{ resource.summary }}
+                </div>
+
+                <div class="resource-body mb-4" style="line-height: 1.8; font-size: 1.02rem; white-space: pre-wrap;">{{ resource.content }}</div>
+
+                {% if resource.source_url %}
+                <div class="p-3 bg-light rounded border d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong class="d-block small text-navy">Official Source / Law Reference:</strong>
+                        <a href="{{ resource.source_url }}" target="_blank" rel="noopener noreferrer" class="small text-truncate text-primary" style="max-width: 450px;">
+                            {{ resource.source_url }}
+                        </a>
+                    </div>
+                    <a href="{{ resource.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                        View Statute <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Column: Related Guides & Action -->
+        <div class="col-lg-4">
+            <div class="card card-custom p-4 shadow-sm mb-4">
+                <h5 class="fw-bold text-navy mb-3"><i class="bi bi-file-earmark-plus brand-gold me-2" aria-hidden="true"></i>Generate Related Draft</h5>
+                <p class="small text-muted mb-3">
+                    Prepare a draft agreement complying with the statutory provisions discussed in this guide.
+                </p>
+                <a href="{{ url_for('documents.generate') }}" class="btn btn-gold btn-sm w-100 shadow-sm fw-semibold">
+                    Open Document Generator &rarr;
+                </a>
+            </div>
+
+            {% if related %}
+            <div class="card card-custom p-4 shadow-sm mb-4">
+                <h5 class="fw-bold text-navy mb-3">Related Legal Topics</h5>
+                <div class="d-flex flex-column gap-3">
+                    {% for item in related %}
+                    <div class="border-bottom pb-2">
+                        <a href="{{ url_for('resources.detail', resource_id=item.id) }}" class="fw-semibold text-navy text-decoration-none small d-block mb-1">
+                            {{ item.title }}
+                        </a>
+                        <small class="text-muted d-block text-truncate">{{ item.summary }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card card-custom p-4 shadow-sm">
+                <h5 class="fw-bold text-navy mb-2"><i class="bi bi-robot me-2" aria-hidden="true"></i>Ask AI Assistant</h5>
+                <p class="small text-muted mb-3">Have specific questions on this topic? Ask our specialized legal assistant.</p>
+                <a href="{{ url_for('assistant.index') }}" class="btn btn-outline-navy btn-sm w-100">
+                    Consult AI Assistant
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

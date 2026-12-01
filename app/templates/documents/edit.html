@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ doc.title }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb & Header -->
+    <div class="mb-4 pb-2 border-bottom">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small mb-1">
+                <li class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('documents.index') }}">{{ t('nav_documents') }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('documents.view', doc_id=doc.id) }}">{{ doc.title }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold text-navy mb-0">Edit Saved Draft</h2>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card card-custom p-4 shadow-sm">
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Document Title</label>
+                            <input type="text" name="title" class="form-control" value="{{ doc.title }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Draft Status</label>
+                            <select name="status" class="form-select">
+                                <option value="draft" {{ 'selected' if doc.status == 'draft' else '' }}>Draft (Under Review)</option>
+                                <option value="finalized" {{ 'selected' if doc.status == 'finalized' else '' }}>Finalized (Ready to Sign)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold d-flex justify-content-between">
+                            <span>Document Body Content</span>
+                            <span class="text-muted small">Language: {{ doc.language | upper }}</span>
+                        </label>
+                        <textarea name="content" rows="18" class="form-control draft-preview-editor" {{ 'dir="rtl"' if doc.language == 'ur' else 'dir="ltr"' }} required>{{ doc.content }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <a href="{{ url_for('documents.view', doc_id=doc.id) }}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary-navy px-4 shadow-sm">
+                            <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

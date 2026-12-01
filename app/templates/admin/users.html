@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small mb-1">
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin.index') }}">Admin</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Users</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold text-navy mb-0">Registered User Accounts</h2>
+        </div>
+        <a href="{{ url_for('admin.index') }}" class="btn btn-outline-secondary btn-sm">
+            &larr; Back to Admin
+        </a>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card card-custom shadow-sm mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Preferred Language</th>
+                            <th>Documents Count</th>
+                            <th>Registered At</th>
+                            <th class="text-end">Role Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>#{{ u.id }}</td>
+                            <td class="fw-semibold text-navy">{{ u.name }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>
+                                <span class="badge {{ 'bg-primary' if u.role == 'admin' else 'bg-secondary' }}">
+                                    {{ u.role | upper }}
+                                </span>
+                            </td>
+                            <td>{{ u.preferred_language | upper }}</td>
+                            <td>{{ u.documents.count() }}</td>
+                            <td class="small text-muted">{{ u.created_at.strftime('%d-%m-%Y') if u.created_at else '' }}</td>
+                            <td class="text-end">
+                                {% if u.id != current_user.id %}
+                                <form method="POST" action="{{ url_for('admin.toggle_user_role', user_id=u.id) }}" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm {{ 'btn-outline-warning' if u.role == 'admin' else 'btn-outline-primary' }}">
+                                        {{ 'Demote to User' if u.role == 'admin' else 'Promote to Admin' }}
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="badge bg-light text-muted border">Current Admin</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

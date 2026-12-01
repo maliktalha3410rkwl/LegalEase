@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('register_title') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card card-custom shadow-lg p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus-fill brand-gold fs-1" aria-hidden="true"></i>
+                    <h3 class="fw-bold text-navy mt-2">{{ t('register_title') }}</h3>
+                    <p class="text-muted small">{{ t('register_subtitle') }}</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.register') }}">
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="name">{{ t('full_name_label') }}</label>
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Muhammad Usman") }}
+                        {% for error in form.name.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="email">{{ t('email_label') }}</label>
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="name@domain.pk") }}
+                        {% for error in form.email.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="preferred_language">{{ t('pref_lang_label') }}</label>
+                        {{ form.preferred_language(class="form-select") }}
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="password">{{ t('password_label') }}</label>
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="At least 8 chars") }}
+                            {% for error in form.password.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="confirm_password">{{ t('confirm_password_label') }}</label>
+                            {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Repeat password") }}
+                            {% for error in form.confirm_password.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        {{ form.terms_accepted(class="form-check-input" + (" is-invalid" if form.terms_accepted.errors else "")) }}
+                        <label class="form-check-label small" for="terms_accepted">
+                            I understand that LegalEase PK provides general legal information and draft preparation assistance, not licensed advocate representation. I accept the <a href="{{ url_for('main.terms') }}" target="_blank">Terms</a> and <a href="{{ url_for('main.disclaimer') }}" target="_blank">Disclaimer</a>.
+                        </label>
+                        {% for error in form.terms_accepted.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        {{ form.submit(class="btn btn-gold btn-lg") }}
+                    </div>
+
+                    <div class="text-center small text-muted">
+                        {{ t('already_have_account') }} <a href="{{ url_for('auth.login') }}" class="fw-bold text-primary">{{ t('nav_login') }}</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

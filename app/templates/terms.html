@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('footer_terms') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="max-w-800 mx-auto">
+        <div class="card card-custom p-4 p-md-5 shadow-sm">
+            <h2 class="fw-bold text-navy mb-4">{{ t('footer_terms') }}</h2>
+            <div class="text-secondary small" style="line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 2026</p>
+                <h5 class="fw-bold text-navy mt-3">1. Acceptance of Terms</h5>
+                <p>By accessing or using LegalEase PK, you agree to be bound by these Terms of Service. If you disagree with any portion, you must cease using the platform immediately.</p>
+
+                <h5 class="fw-bold text-navy mt-3">2. Description of Services</h5>
+                <p>LegalEase PK provides automated, AI-assisted legal information, legal document generation, and legal inquiry processing under the laws of the Islamic Republic of Pakistan.</p>
+
+                <h5 class="fw-bold text-navy mt-3">3. User Responsibilities & Data Accuracy</h5>
+                <p>You are solely responsible for the accuracy of particulars (names, CNIC numbers, addresses, amounts) provided to the platform. You agree not to use the platform for unlawful, fraudulent, or deceptive purposes.</p>
+
+                <h5 class="fw-bold text-navy mt-3">4. Intellectual Property</h5>
+                <p>The code, templates, and branding of LegalEase PK remain the intellectual property of the platform. Generated legal drafts belong to the respective creating user.</p>
+
+                <h5 class="fw-bold text-navy mt-3">5. Limitation of Liability</h5>
+                <p>In no event shall LegalEase PK, its creators, or its affiliates be liable for indirect, incidental, punitive, or consequential damages resulting from the use or inability to use prepared drafts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+# English translations dictionary for LegalEase PK
+
+MESSAGES = {
+    # App General
+    'app_name': 'LegalEase PK',
+    'app_tagline': 'Legal Help, Made Simpler for Pakistan',
+    'app_description': 'Understand legal information, prepare document drafts, and organize your legal documents in English or Urdu.',
+    'dir': 'ltr',
+    'lang': 'en',
+    'lang_name': 'English',
+
+    # Navigation
+    'nav_home': 'Home',
+    'nav_assistant': 'AI Legal Assistant',
+    'nav_chatbot': 'Legal Chatbot',
+    'nav_generate': 'Generate Document',
+    'nav_documents': 'My Documents',
+    'nav_resources': 'Legal Resources',
+    'nav_about': 'About',
+    'nav_login': 'Login',
+    'nav_register': 'Register',
+    'nav_logout': 'Logout',
+    'nav_dashboard': 'Dashboard',
+    'nav_admin': 'Admin Panel',
+    'nav_profile': 'My Profile',
+
+    # Homepage
+    'hero_title': 'Legal Help, Made Simpler for Pakistan',
+    'hero_subtitle': 'Understand legal concepts, prepare verified document drafts, and organize your agreements in English or Urdu with intelligent AI assistance.',
+    'hero_btn_generate': 'Generate a Document',
+    'hero_btn_assistant': 'Ask AI Legal Assistant',
+    'hero_btn_chat': 'Chat with AI Assistant',
+
+    # Features
+    'feat_title': 'Comprehensive LegalTech for Everyone in Pakistan',
+    'feat_subtitle': 'Accessible, reliable, and compliant with Pakistani legal principles.',
+    'feat_assistant_title': 'AI Legal Assistant',
+    'feat_assistant_desc': 'Ask complex legal questions and receive clear explanations grounded in Pakistani Federal and Provincial laws.',
+    'feat_chatbot_title': 'Conversational Legal Chatbot',
+    'feat_chatbot_desc': 'Interactive dialogue to understand tenancy, contracts, employment regulations, and dispute procedures step-by-step.',
+    'feat_generator_title': 'Legal Document Generator',
+    'feat_generator_desc': 'Draft 12+ legally-structured Pakistani documents including rental agreements, employment contracts, NDAs, and affidavits.',
+    'feat_bilingual_title': 'Urdu & English Bilingual Support',
+    'feat_bilingual_desc': 'Complete native support for Urdu and English with proper Right-to-Left (RTL) typography and Unicode document rendering.',
+    'feat_library_title': 'My Legal Documents',
+    'feat_library_desc': 'Securely store, organize, edit, and export your legal drafts anytime with strict data privacy and access controls.',
+    'feat_resources_title': 'Pakistani Legal Resources',
+    'feat_resources_desc': 'Explore curated legal guides citing official statutes like the Contract Act 1872 and Provincial Tenancy Acts.',
+
+    # How It Works
+    'how_title': 'How LegalEase PK Works',
+    'how_step1_title': '1. Select a Legal Task',
+    'how_step1_desc': 'Choose whether you want to ask a legal question, chat with the assistant, or generate a specific legal agreement.',
+    'how_step2_title': '2. Enter Details or Inquire',
+    'how_step2_desc': 'Provide key particulars through our structured, privacy-conscious forms or describe your legal query in English or Urdu.',
+    'how_step3_title': '3. Review, Save & Export',
+    'how_step3_desc': 'Review your tailored draft, edit clauses, save to your secure library, and download ready-to-use PDF or Word DOCX files.',
+
+    # Document Categories
+    'doc_categories_title': 'Standard Pakistani Legal Documents',
+    'doc_categories_subtitle': 'Choose from structured templates customized for Pakistan’s federal and provincial legal requirements.',
+
+    # Document Names
+    'doc_rental_agreement': 'Rental Agreement (Tenancy Contract)',
+    'doc_employment_contract': 'Employment Contract',
+    'doc_nda': 'Non-Disclosure Agreement (NDA)',
+    'doc_partnership_agreement': 'Partnership Agreement',
+    'doc_service_agreement': 'Service Agreement',
+    'doc_freelance_agreement': 'Freelance Agreement',
+    'doc_loan_agreement': 'Personal / Business Loan Agreement',
+    'doc_sale_agreement': 'Sale Agreement (Movable Property / Vehicle)',
+    'doc_legal_notice': 'Formal Legal Notice',
+    'doc_resignation_letter': 'Resignation Letter',
+    'doc_affidavit': 'Affidavit Draft (Bayan-e-Halfi)',
+    'doc_authorization_letter': 'Authorization Letter / Authority Letter',
+
+    # Legal Disclaimer
+    'disclaimer_title': 'Important Legal Notice & Ethical Safeguards',
+    'disclaimer_badge': 'Legal Disclaimer',
+    'disclaimer_text': 'LegalEase PK is an automated legal-technology platform providing general legal information and draft preparation assistance. It does not provide formal legal advice, does not establish an advocate-client relationship, and is not a substitute for a licensed Pakistani advocate or solicitor. All generated drafts require personal review, fact-checking, and, where applicable, verification by a qualified Pakistani lawyer prior to execution, registration, or submission before authorities.',
+    'disclaimer_formalities': 'Please note: Certain documents under Pakistani law may require specific legal formalities, including non-judicial stamp paper, attestation by an Oath Commissioner/Notary Public, or registration before the Sub-Registrar under the Registration Act 1908.',
+
+    # Auth
+    'login_title': 'Sign In to Your Account',
+    'login_subtitle': 'Access your saved documents and legal conversations',
+    'register_title': 'Create Your LegalEase PK Account',
+    'register_subtitle': 'Get started with intelligent Pakistani legal assistance',
+    'email_label': 'Email Address',
+    'password_label': 'Password',
+    'confirm_password_label': 'Confirm Password',
+    'full_name_label': 'Full Name',
+    'pref_lang_label': 'Preferred Language',
+    'remember_me': 'Remember me',
+    'btn_login': 'Sign In',
+    'btn_register': 'Create Account',
+    'no_account': "Don't have an account?",
+    'already_have_account': 'Already have an account?',
+
+    # Dashboard
+    'dashboard_title': 'User Dashboard',
+    'dashboard_welcome': 'Welcome back',
+    'stats_docs': 'Total Documents',
+    'stats_convs': 'Conversations',
+    'stats_status': 'Account Status',
+    'quick_actions': 'Quick Shortcuts',
+    'recent_docs': 'Recent Documents',
+    'no_recent_docs': 'You have not created any legal documents yet.',
+    'btn_create_first_doc': 'Generate Your First Document',
+
+    # Assistant & Chatbot
+    'assistant_heading': 'AI Legal Assistant for Pakistan',
+    'assistant_subheading': 'Receive structured legal explanations, statute citations, and procedural guidance under Pakistani law.',
+    'chat_heading': 'Interactive Legal Chatbot',
+    'chat_subheading': 'Engage in a continuous legal conversation. Context is preserved across your dialogue.',
+    'ask_placeholder': 'Ask your legal question (e.g. Can a landlord increase rent during a 1-year lease agreement in Lahore?)...',
+    'select_category': 'Legal Category',
+    'select_jurisdiction': 'Jurisdiction / Province',
+    'select_language': 'Response Language',
+    'btn_ask': 'Ask Assistant',
+    'btn_new_chat': 'New Conversation',
+    'chat_history': 'Past Conversations',
+    'no_chat_history': 'No conversations yet.',
+    'ai_thinking': 'Consulting Pakistani legal principles...',
+
+    # Documents
+    'docs_library_title': 'My Legal Documents',
+    'docs_search_placeholder': 'Search documents by title...',
+    'docs_filter_type': 'All Document Types',
+    'docs_filter_lang': 'All Languages',
+    'docs_empty': 'No saved documents match your criteria.',
+    'table_title': 'Title',
+    'table_type': 'Type',
+    'table_lang': 'Language',
+    'table_status': 'Status',
+    'table_updated': 'Last Updated',
+    'table_actions': 'Actions',
+    'btn_view': 'View',
+    'btn_edit': 'Edit Draft',
+    'btn_download_pdf': 'PDF',
+    'btn_download_docx': 'Word (DOCX)',
+    'btn_delete': 'Delete',
+    'delete_confirm': 'Are you sure you want to permanently delete this document?',
+
+    # Document Generator Page
+    'generator_heading': 'Legal Document Generator',
+    'generator_subheading': 'Prepare standardized Pakistani legal drafts with customized particulars.',
+    'step_select_doc': 'Step 1: Choose Document Type',
+    'step_select_lang': 'Step 2: Choose Drafting Language',
+    'step_fill_details': 'Step 3: Enter Agreement Details',
+    'step_review_export': 'Step 4: Review, Edit & Export',
+    'btn_generate_draft': 'Generate Draft Document',
+    'btn_save_changes': 'Save Changes',
+    'btn_save_to_library': 'Save to My Documents',
+
+    # Admin
+    'admin_title': 'Administrator Dashboard',
+    'admin_users': 'User Management',
+    'admin_templates': 'Document Templates',
+    'admin_resources': 'Legal Resources',
+    'admin_system': 'System Configuration & Status',
+
+    # Common
+    'draft_watermark': 'DRAFT - FOR REVIEW ONLY',
+    'footer_about': 'About Us',
+    'footer_contact': 'Contact Support',
+    'footer_privacy': 'Privacy Policy',
+    'footer_terms': 'Terms of Service',
+    'footer_disclaimer': 'Legal Disclaimer',
+    'rights_reserved': 'All rights reserved. Dedicated to accessible justice and legal literacy in Pakistan.'
+}

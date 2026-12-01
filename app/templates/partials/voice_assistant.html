@@ -1,0 +1,87 @@
+{# Floating voice assistant: FAB + panel. Behaviour lives in js/voice-assistant.js.
+   All user-facing strings are set in JS so they can follow the page language. #}
+<button type="button" id="va-fab" class="va-fab" aria-controls="va-panel" aria-expanded="false"
+        aria-label="Open voice assistant" title="Voice assistant">
+    <i class="bi bi-mic-fill" aria-hidden="true"></i>
+    <span class="va-fab-ring" aria-hidden="true"></span>
+</button>
+
+<section id="va-panel" class="va-panel" role="dialog" aria-modal="false" aria-labelledby="va-title" hidden
+         data-lang="{{ current_lang }}" data-csrf="{{ csrf_token() }}"
+         data-endpoint="{{ url_for('chatbot.send_message') }}">
+    <header class="va-header">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="va-avatar" aria-hidden="true"><i class="bi bi-robot" aria-hidden="true"></i></span>
+            <div class="min-w-0">
+                <h2 id="va-title" class="va-title">LegalEase Voice</h2>
+                <p class="va-subtitle" id="va-status" role="status" aria-live="polite">Ready</p>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+            <button type="button" class="btn btn-sm btn-icon" id="va-settings-toggle" aria-expanded="false"
+                    aria-controls="va-settings" aria-label="Voice settings"><i class="bi bi-sliders" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-sm btn-icon" id="va-close" aria-label="Close voice assistant"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+    <div id="va-unsupported" class="va-notice" hidden role="note"></div>
+
+    <div id="va-settings" class="va-settings" hidden>
+        <label class="va-field">
+            <span>Voice</span>
+            <select id="va-voice" class="form-select form-select-sm"></select>
+        </label>
+        <label class="va-field">
+            <span>Speed <output id="va-rate-out" for="va-rate">1.0x</output></span>
+            <input type="range" id="va-rate" min="0.7" max="1.3" step="0.1" value="1" class="form-range">
+        </label>
+        <div class="va-toggles">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="va-continuous">
+                <label class="form-check-label" for="va-continuous">Continuous listening</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="va-auto-preview">
+                <label class="form-check-label" for="va-auto-preview">Auto-open document preview</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="va-mute">
+                <label class="form-check-label" for="va-mute">Mute replies</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="va-transcript" id="va-transcript" role="log" aria-live="off" aria-label="Conversation">
+        <div class="va-empty" id="va-empty">
+            <i class="bi bi-chat-square-dots" aria-hidden="true"></i>
+            <p class="va-greet">Assalam-o-Alaikum! Ask me anything about Pakistani law.</p>
+            <p class="va-hint">Tap the mic to speak, or type below.</p>
+        </div>
+    </div>
+
+    <div class="va-doc-offer" id="va-doc-offer" hidden>
+        <span class="small">This looks like a document you may want to keep.</span>
+        <button type="button" class="btn btn-sm btn-gold" id="va-make-doc">
+            <i class="bi bi-file-earmark-plus me-1" aria-hidden="true"></i>Generate document
+        </button>
+    </div>
+
+    <div class="va-live" id="va-live" hidden>
+        <div class="va-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="va-interim" id="va-interim"></p>
+    </div>
+
+    <form class="va-input" id="va-form" autocomplete="off">
+        <label for="va-text" class="visually-hidden">Type a message</label>
+        <input type="text" id="va-text" class="form-control" maxlength="4000" placeholder="Type a message">
+        <button type="button" class="btn btn-icon va-mic" id="va-mic" aria-pressed="false" aria-label="Hold or click to speak">
+            <i class="bi bi-mic" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-icon" id="va-stop-speech" aria-label="Stop speaking" hidden>
+            <i class="bi bi-stop-fill" aria-hidden="true"></i>
+        </button>
+        <button type="submit" class="btn btn-gold btn-icon" aria-label="Send message">
+            <i class="bi bi-send-fill" aria-hidden="true"></i>
+        </button>
+    </form>
+</section>

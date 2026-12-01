@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('nav_chatbot') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Chat Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="fw-bold text-navy mb-0">
+                <i class="bi bi-chat-dots-fill brand-gold me-2" aria-hidden="true"></i>{{ t('chat_heading') }}
+            </h3>
+            <p class="text-muted small mb-0">{{ t('chat_subheading') }}</p>
+        </div>
+        <div class="mt-2 mt-md-0 d-flex gap-2">
+            {% if current_user.is_authenticated %}
+            <button id="btn-new-chat" class="btn btn-gold btn-sm px-3 shadow-sm">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>{{ t('btn_new_chat') }}
+            </button>
+            {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-navy btn-sm">
+                <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Log in to Save Chat History
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- Sidebar: Conversation History (for authenticated users) -->
+        {% if current_user.is_authenticated %}
+        <div class="col-lg-3 col-md-4">
+            <div class="card card-custom p-3 shadow-sm h-100" style="min-height: 550px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-navy mb-0">{{ t('chat_history') }}</h6>
+                    <span class="badge bg-light text-dark border">{{ past_conversations|length }}</span>
+                </div>
+                <div class="overflow-y-auto d-flex flex-column gap-2" style="max-height: 480px;">
+                    {% if past_conversations %}
+                        {% for conv in past_conversations %}
+                        <div class="d-flex align-items-center justify-content-between p-2 rounded border {{ 'bg-primary-subtle border-primary' if active_conv and active_conv.id == conv.id else 'bg-light' }}">
+                            <a href="{{ url_for('chatbot.index', c=conv.id) }}" class="text-decoration-none text-navy small fw-semibold text-truncate me-2" style="max-width: 150px;">
+                                <i class="bi bi-chat-text me-1" aria-hidden="true"></i> {{ conv.title }}
+                            </a>
+                            <form method="POST" action="{{ url_for('chatbot.delete_conversation', conv_id=conv.id) }}" onsubmit="return confirm('Delete this conversation?');" class="m-0 p-0">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-link text-danger p-0 border-0" title="Delete">
+                                    <i class="bi bi-trash" style="font-size: 0.85rem;" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center text-muted py-4 small">
+                            <i class="bi bi-chat-left-dots fs-3 d-block mb-2 text-secondary" aria-hidden="true"></i>
+                            {{ t('no_chat_history') }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Main Chat Area Column -->
+        <div class="{{ 'col-lg-9 col-md-8' if current_user.is_authenticated else 'col-12' }}">
+            <div class="chat-container">
+                <!-- Chat Window Header -->
+                <div class="p-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <i class="bi bi-robot" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-navy">{{ active_conv.title if active_conv else "Pakistani Legal Assistant" }}</h6>
+                            <small class="text-muted" style="font-size: 0.75rem;">
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">Online</span>
+                                General Pakistani Law & Drafting Advisor
+                            </small>
+                        </div>
+                    </div>
+                    <span class="badge bg-light text-navy border d-none d-sm-inline-block">
+                        {{ 'اردو' if current_lang == 'ur' else 'English' }}
+                    </span>
+                </div>
+
+                <!-- Chat Messages Scroll Container -->
+                <div class="chat-messages" id="chat-messages">
+                    {% if active_conv and active_conv.messages.count() > 0 %}
+                        {% for msg in active_conv.messages.all() %}
+                            {% if msg.role == 'user' %}
+                            <div class="chat-bubble chat-bubble-user">
+                                <div>{{ msg.content }}</div>
+                                <div class="chat-timestamp text-end">{{ msg.created_at.strftime('%I:%M %p') if msg.created_at else '' }}</div>
+                            </div>
+                            {% else %}
+                            <div class="chat-bubble chat-bubble-assistant">
+                                <div class="fw-bold text-navy mb-1 small">LegalEase PK Assistant</div>
+                                <div class="md-body" data-md-render>{{ msg.content }}</div>
+                                <div class="chat-timestamp text-muted small mt-2">{{ msg.created_at.strftime('%I:%M %p') if msg.created_at else '' }}</div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <!-- Initial Welcome Bubble -->
+                        <div class="chat-bubble chat-bubble-assistant">
+                            <div class="fw-bold text-navy mb-1 small">LegalEase PK Assistant</div>
+                            {% if current_lang == 'ur' %}
+                            <div>
+                                السلام علیکم! میں لیگل ایز پاکستان کا قانونی معاون ہوں۔ کرایہ داری، ملازمت، معاہدات، این ڈی اے، قانونی نوٹس یا اسٹامپ ڈیوٹی کے بارے میں کوئی بھی سوال پوچھیں، میں آسان زبان میں سمجھانے کی کوشش کروں گا۔<br><br>
+                                <em>یہ عمومی قانونی معلومات ہیں۔ حتمی رائے کے لیے سند یافتہ وکیل سے رجوع کریں۔</em>
+                            </div>
+                            {% else %}
+                            <div>
+                                Assalam-o-Alaikum! I'm your LegalEase PK assistant. Ask me about tenancy, employment, contracts, NDAs, legal notices or stamp duty, and I'll explain things in plain language.<br><br>
+                                <em>General information only. For a binding opinion, please consult an enrolled advocate.</em>
+                            </div>
+                            {% endif %}
+                            <div class="chat-timestamp text-muted small mt-2">Just now</div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Chat Input Form -->
+                <div class="chat-input-area">
+                    <form id="chat-form" class="d-flex gap-2 align-items-center">
+                        <input type="hidden" id="active-conversation-id" value="{{ active_conv.id if active_conv else '' }}">
+                        <textarea id="chat-message-input" rows="1" class="form-control" placeholder="{{ t('ask_placeholder') }}" required style="resize: none;"></textarea>
+                        <button type="submit" class="btn btn-gold px-4 py-2" id="btn-send-message">
+                            <i class="bi bi-send-fill" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    <div class="text-center mt-2">
+                        <small class="text-muted" style="font-size: 0.75rem;">
+                            Press <strong>Enter</strong> to send &bull; <strong>Shift + Enter</strong> for a new line &bull; AI answers require independent verification
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js', v=asset_v) }}"></script>
+{% endblock %}

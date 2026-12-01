@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('generator_heading') }} - {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="bi bi-file-earmark-plus brand-gold me-2" aria-hidden="true"></i>{{ t('generator_heading') }}
+        </h2>
+        <p class="text-muted mb-0">{{ t('generator_subheading') }}</p>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="card card-custom p-3 mb-4 shadow-sm">
+        <div class="row g-2 text-center small fw-semibold">
+            <div class="col-md-3 col-6">
+                <span class="badge bg-primary text-white p-2 w-100">1. Select Document</span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="badge bg-primary text-white p-2 w-100">2. Drafting Language</span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="badge {{ 'bg-primary text-white' if form_data else 'bg-light text-dark border' }} p-2 w-100">3. Particulars Form</span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="badge {{ 'bg-success text-white' if generated_text else 'bg-light text-dark border' }} p-2 w-100">4. Review & Export</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left: Form Column -->
+        <div class="col-lg-6">
+            <div class="card card-custom p-4 shadow-sm mb-4">
+                <form method="GET" action="{{ url_for('documents.generate') }}" class="mb-4 pb-3 border-bottom">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold text-navy small">{{ t('step_select_doc') }}</label>
+                            <select name="type" class="form-select" onchange="this.form.submit()">
+                                {% for dtype, info in doc_types.items() %}
+                                <option value="{{ dtype }}" {{ 'selected' if selected_type == dtype else '' }}>
+                                    {{ info.name_ur if current_lang == 'ur' else info.name_en }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold text-navy small">{{ t('step_select_lang') }}</label>
+                            <select name="doc_lang" class="form-select" onchange="this.form.submit()">
+                                <option value="en" {{ 'selected' if doc_lang == 'en' else '' }}>English Draft</option>
+                                <option value="ur" {{ 'selected' if doc_lang == 'ur' else '' }}>اردو مسودہ (Urdu)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <h5 class="fw-bold text-navy mb-3">
+                    {{ t('step_fill_details') }}:
+                    <span class="text-primary fs-6">{{ type_info.name_ur if doc_lang == 'ur' else type_info.name_en }}</span>
+                </h5>
+
+                <!-- Structured Dynamic Form for Selected Document -->
+                <form method="POST" action="{{ url_for('documents.generate') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="document_type" value="{{ selected_type }}">
+                    <input type="hidden" name="document_language" value="{{ doc_lang }}">
+
+                    {% for field in type_info.fields %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small" for="{{ field.name }}">
+                            {{ field.label_ur if doc_lang == 'ur' else field.label_en }}
+                            {% if field.required %}<span class="text-danger">*</span>{% endif %}
+                        </label>
+
+                        {% if field.type == 'textarea' %}
+                        <textarea name="{{ field.name }}" id="{{ field.name }}" class="form-control form-control-sm" rows="3" placeholder="{{ field.placeholder if field.placeholder else '' }}" {{ 'required' if field.required else '' }}>{{ form_data.get(field.name, field.default or '') }}</textarea>
+                        {% elif field.type == 'date' %}
+                        <input type="date" name="{{ field.name }}" id="{{ field.name }}" class="form-control form-control-sm" value="{{ form_data.get(field.name, '') }}" {{ 'required' if field.required else '' }}>
+                        {% elif field.type == 'number' %}
+                        <input type="text" name="{{ field.name }}" id="{{ field.name }}" class="form-control form-control-sm" value="{{ form_data.get(field.name, field.default or '') }}" placeholder="{{ field.placeholder if field.placeholder else '' }}" {{ 'required' if field.required else '' }}>
+                        {% else %}
+                        <input type="text" name="{{ field.name }}" id="{{ field.name }}" class="form-control form-control-sm" value="{{ form_data.get(field.name, field.default or '') }}" placeholder="{{ field.placeholder if field.placeholder else '' }}" {{ 'required' if field.required else '' }}>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-gold btn-lg shadow-sm">
+                            <i class="bi bi-file-earmark-check me-2" aria-hidden="true"></i>{{ t('btn_generate_draft') }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Draft Preview, Save & Export Column -->
+        <div class="col-lg-6">
+            <div class="card card-custom p-4 shadow-sm mb-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0">{{ t('step_review_export') }}</h5>
+                        <small class="text-muted">Interactive preview & instant export</small>
+                    </div>
+                    <span class="badge {{ 'badge-draft' if generated_text else 'bg-secondary' }}">
+                        {{ 'DRAFT READY' if generated_text else 'PENDING INPUT' }}
+                    </span>
+                </div>
+
+                {% if generated_text %}
+                <!-- Editable Draft Text Area -->
+                <form id="save-doc-form" method="POST" action="{{ url_for('documents.save') }}" class="flex-grow-1 d-flex flex-column">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="document_type" value="{{ selected_type }}">
+                    <input type="hidden" name="language" value="{{ doc_lang }}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Document Title</label>
+                        <input type="text" name="title" class="form-control" value="{{ type_info.name_ur if doc_lang == 'ur' else type_info.name_en }} - Draft" required>
+                    </div>
+
+                    <div class="mb-3 flex-grow-1">
+                        <label class="form-label fw-semibold small d-flex justify-content-between">
+                            <span>Draft Content (Editable)</span>
+                            <span class="text-muted small">You can customize clauses directly</span>
+                        </label>
+                        <textarea name="content" id="draft-editor-textarea" class="form-control draft-preview-editor w-100" style="height: 380px;" {{ 'dir="rtl"' if doc_lang == 'ur' else 'dir="ltr"' }}>{{ generated_text }}</textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pt-3 border-top mt-auto">
+                        {% if current_user.is_authenticated %}
+                        <button type="submit" class="btn btn-primary-navy">
+                            <i class="bi bi-bookmark-check me-1" aria-hidden="true"></i> {{ t('btn_save_to_library') }}
+                        </button>
+                        {% else %}
+                        <a href="{{ url_for('auth.login', next=request.url) }}" class="btn btn-outline-navy">
+                            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Sign In to Save to Library
+                        </a>
+                        {% endif %}
+
+                        <button type="button" class="btn btn-outline-navy" data-open-doc-preview>
+                            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Preview &amp; edit
+                        </button>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-danger" onclick="downloadDirect('pdf')">
+                                <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> Download PDF
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="downloadDirect('docx')">
+                                <i class="bi bi-file-earmark-word me-1" aria-hidden="true"></i> Download DOCX
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Hidden form for direct file downloads -->
+                <form id="direct-export-form" method="POST" action="" style="display: none;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="title" id="export-title" value="">
+                    <input type="hidden" name="content" id="export-content" value="">
+                    <input type="hidden" name="language" id="export-lang" value="{{ doc_lang }}">
+                </form>
+
+                {% else %}
+                <!-- Blank preview state -->
+                <div class="text-center my-auto py-5 text-muted">
+                    <i class="bi bi-file-earmark-text text-secondary" style="font-size: 4rem;" aria-hidden="true"></i>
+                    <h6 class="fw-bold mt-3 text-navy">No Draft Generated Yet</h6>
+                    <p class="small text-muted max-w-400 mx-auto">
+                        Fill in the details on the left form and click "Generate Draft Document" to inspect your customized legal document.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function downloadDirect(format) {
+    const editor = document.getElementById('draft-editor-textarea');
+    const titleInput = document.querySelector('input[name="title"]');
+    const exportForm = document.getElementById('direct-export-form');
+
+    if (!editor || !exportForm) return;
+
+    document.getElementById('export-title').value = titleInput ? titleInput.value : 'Legal_Draft';
+    document.getElementById('export-content').value = editor.value;
+    exportForm.action = `/documents/export-direct/${format}`;
+    exportForm.submit();
+}
+</script>
+{% endblock %}

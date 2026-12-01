@@ -1,0 +1,44 @@
+{# Document preview & edit modal. Opened by LEDocsUI.open(doc, opts). #}
+<div class="modal fade" id="doc-preview-modal" tabindex="-1" aria-labelledby="doc-preview-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-bold" id="doc-preview-title">
+                    <i class="bi bi-file-earmark-richtext brand-gold me-2" aria-hidden="true"></i>Document preview
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                        <label for="doc-title" class="form-label fw-semibold small">Title</label>
+                        <input type="text" id="doc-title" class="form-control" maxlength="200">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="doc-template" class="form-label fw-semibold small">Template</label>
+                        <select id="doc-template" class="form-select">
+                            <option value="report">Report</option>
+                            <option value="summary">Summary</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="doc-editor-sections"></div>
+                <p class="small text-muted mb-0">
+                    <i class="bi bi-shield-check me-1" aria-hidden="true"></i>
+                    Draft for review only. Verify with an enrolled advocate before relying on it.
+                </p>
+            </div>
+            <div class="modal-footer flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-navy" data-doc-format="md">
+                    <i class="bi bi-markdown me-1" aria-hidden="true"></i>Markdown
+                </button>
+                <button type="button" class="btn btn-outline-navy" data-doc-format="docx">
+                    <i class="bi bi-file-earmark-word me-1" aria-hidden="true"></i>Word (.docx)
+                </button>
+                <button type="button" class="btn btn-gold" data-doc-format="pdf">
+                    <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
